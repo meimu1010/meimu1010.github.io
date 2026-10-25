@@ -6,458 +6,504 @@
 <title>Unicode Inspector</title>
 <style>
   :root {
-    --bg: #f5f4f0;
-    --bg2: #ffffff;
-    --bg3: #eeecea;
-    --bg4: #e4e2de;
-    --border: #dddbd6;
-    --border2: #c8c5bf;
-    --text: #1a1916;
-    --text2: #5a5750;
-    --text3: #9a9790;
-    --accent: #5046e4;
-    --accent2: #6c62f0;
-    --accent-glow: rgba(80,70,228,0.10);
+    color-scheme: light;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f8f9fd;
+    --surface-muted: #f0f2f8;
+    --border: #e0e5ef;
+    --border-strong: #cbd3e2;
+    --text: #20263a;
+    --text-secondary: #64708a;
+    --text-muted: #8993a8;
+    --accent: #5546e8;
+    --accent-strong: #4637d3;
+    --accent-soft: rgba(85, 70, 232, .09);
+    --shadow-card: 0 3px 12px rgba(29, 39, 72, .045);
 
-    /* category colors */
-    --col-hiragana: #1a8c5e;
-    --col-katakana: #1478a0;
-    --col-alpha: #1a1916;
-    --col-digit: #1a1916;
-    --col-kanji: #6040c0;
-    --col-symbol: #1a1916;
-    --col-rare: #d41000;
-    --col-warn: #c47000;
+    --col-hiragana: #16845e;
+    --col-katakana: #087ca5;
+    --col-alpha: #273047;
+    --col-digit: #273047;
+    --col-kanji: #6945c6;
+    --col-symbol: #657087;
+    --col-space: #657087;
+    --col-rare: #d83345;
+    --col-warn: #bd7200;
 
-    --glow-hiragana: rgba(26,140,94,0.08);
-    --glow-katakana: rgba(20,120,160,0.08);
-    --glow-alpha: rgba(26,25,22,0.03);
-    --glow-digit: rgba(26,25,22,0.03);
-    --glow-kanji: rgba(96,64,192,0.08);
-    --glow-symbol: rgba(26,25,22,0.03);
-    --glow-rare: rgba(212,16,0,0.10);
-    --glow-warn: rgba(196,112,0,0.10);
+    --glow-hiragana: rgba(22,132,94,.09);
+    --glow-katakana: rgba(8,124,165,.09);
+    --glow-alpha: rgba(39,48,71,.025);
+    --glow-digit: rgba(39,48,71,.025);
+    --glow-kanji: rgba(105,69,198,.09);
+    --glow-symbol: rgba(101,112,135,.045);
+    --glow-space: rgba(101,112,135,.07);
+    --glow-rare: rgba(216,51,69,.12);
+    --glow-warn: rgba(189,114,0,.12);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-                 "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "Meiryo", "Segoe UI", sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    color: var(--text);
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+      "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "Meiryo", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ── SUBTLE LIGHT TEXTURE ── */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image:
-      radial-gradient(ellipse at 15% 50%, rgba(80,70,228,0.04) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 15%, rgba(26,140,94,0.04) 0%, transparent 50%);
-    pointer-events: none;
     z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 8% 0%, rgba(85,70,232,.055), transparent 34%),
+      radial-gradient(ellipse at 96% 18%, rgba(21,155,117,.045), transparent 30%);
   }
 
-  /* ── HEADER ── */
+  header, .input-section, main, footer { position: relative; z-index: 1; }
+
   header {
-    padding: 2rem 2.5rem 1.4rem;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, rgba(80,70,228,0.04) 0%, transparent 100%);
-    position: relative;
     flex-shrink: 0;
+    padding: 1.3rem clamp(1rem, 2.5vw, 2.75rem) 1.2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.86);
+    backdrop-filter: blur(14px);
   }
 
   .header-top {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
-    gap: 1.2rem;
-    margin-bottom: .8rem;
+    gap: .95rem;
   }
 
   .logo-mark {
-    width: 36px; height: 36px;
-    border: 1.5px solid var(--accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .75rem;
-    font-weight: 700;
-    color: var(--accent2);
-    letter-spacing: -.02em;
-    background: var(--accent-glow);
+    width: 42px;
+    height: 42px;
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(85,70,232,.3);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f0eeff, #e7e5ff);
+    color: var(--accent);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
   }
 
   h1 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -.02em;
     color: var(--text);
-    line-height: 1;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -.035em;
   }
 
   h1 span {
-    color: var(--text3);
-    font-weight: 400;
+    display: inline-block;
+    margin-left: .55rem;
+    color: var(--text-muted);
     font-size: .75rem;
-    letter-spacing: .06em;
-    margin-left: .6rem;
-    vertical-align: middle;
+    font-weight: 450;
+    letter-spacing: 0;
+    vertical-align: 2px;
   }
 
   .version-badge {
-    margin-left: auto;
-    padding: 3px 10px;
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: 100px;
-    font-size: .65rem;
-    color: var(--text3);
-    letter-spacing: .1em;
-    font-variant-numeric: tabular-nums;
     flex-shrink: 0;
+    margin-left: auto;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font-size: .65rem;
+    font-weight: 650;
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* ── INPUT SECTION ── */
-  .input-section {
-    padding: 1.5rem 2.5rem 1.2rem;
-    border-bottom: 1px solid var(--border);
+  #btn-highlight {
     flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: 7px 11px;
+    border: 1px solid rgba(189,114,0,.24);
+    border-radius: 999px;
+    background: #fff8e9;
+    color: #8b5600;
+    font-size: .72rem;
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  #btn-highlight .hl-dots { display: inline-flex; align-items: center; gap: 4px; }
+  #btn-highlight .hl-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  .input-section {
+    flex-shrink: 0;
+    padding: 1.3rem clamp(1rem, 2.5vw, 2.75rem) 1.15rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.48);
+  }
+
+  .input-inner { max-width: 1800px; margin: 0 auto; }
+
+  .input-label {
+    display: block;
+    margin-bottom: .55rem;
+    color: var(--text-secondary);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .035em;
   }
 
   .input-wrap {
-    position: relative;
     display: flex;
     align-items: stretch;
-    gap: 0;
-    border: 1.5px solid var(--border2);
-    border-radius: 10px;
+    width: 100%;
+    max-width: 1000px;
     overflow: hidden;
-    background: var(--bg2);
-    transition: border-color .15s, box-shadow .15s;
-    max-width: 800px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 2px 5px rgba(29,39,72,.025);
+    transition: border-color .16s, box-shadow .16s;
   }
 
   .input-wrap:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
+    box-shadow: 0 0 0 4px var(--accent-soft);
   }
 
   #txt {
     flex: 1;
-    background: #fff;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 1.05rem;
-    padding: .75rem 1.1rem;
     min-width: 0;
+    padding: .88rem 1rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
-  #txt::placeholder { color: var(--text3); }
+  #txt::placeholder { color: #a0a8b9; }
 
   #btn-clear {
-    padding: 0 1.1rem;
-    background: transparent;
-    border: none;
+    flex-shrink: 0;
+    padding: 0 1.05rem;
+    border: 0;
     border-left: 1px solid var(--border);
-    color: var(--text3);
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: .76rem;
+    font-weight: 650;
     cursor: pointer;
-    font-family: inherit;
-    font-size: .75rem;
-    letter-spacing: .05em;
-    white-space: nowrap;
-    transition: color .15s, background .15s;
+    transition: background .15s, color .15s;
   }
 
-  #btn-clear:hover { color: var(--text); background: var(--bg3); }
+  #btn-clear:hover { background: var(--surface-muted); color: var(--text); }
+
+  .input-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    max-width: 1000px;
+    margin-top: .75rem;
+  }
 
   .meta-strip {
     display: flex;
-    gap: 1.5rem;
-    margin-top: .65rem;
-    font-size: .7rem;
-    color: var(--text3);
+    flex-wrap: wrap;
+    gap: .6rem;
+    color: var(--text-muted);
+    font-size: .72rem;
     font-variant-numeric: tabular-nums;
   }
 
-  .meta-strip .val { color: var(--text2); font-weight: 600; margin-left: .2rem; }
+  .meta-strip > span {
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: rgba(255,255,255,.68);
+  }
 
-  /* ── MAIN GRID ── */
+  .meta-strip .val {
+    margin-left: .35rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-weight: 750;
+  }
+
   main {
     flex: 1;
-    padding: 1.5rem 2.5rem 3rem;
+    width: 100%;
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 1.35rem clamp(1rem, 2.5vw, 2.75rem) 2.5rem;
     overflow-y: auto;
   }
 
   #grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 13px;
+    align-content: start;
   }
 
-  /* ── CARD ── */
   .card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform .12s, box-shadow .12s, border-color .12s;
     position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
 
   .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.10);
-    border-color: var(--border2);
     z-index: 1;
+    transform: translateY(-3px);
+    border-color: #cbd2e1;
+    box-shadow: 0 9px 24px rgba(29,39,72,.095);
   }
 
-  /* category accent line at top */
   .card::before {
     content: '';
     display: block;
-    height: 3px;
-    background: var(--cat-color, var(--border));
-    opacity: .35;
+    height: 4px;
     flex-shrink: 0;
-    transition: opacity .2s;
+    background: var(--cat-color, var(--border));
+    opacity: .42;
   }
 
-  /* when highlight is on, warn/rare cards get a stronger accent line */
   body.hl-on .card[data-cat="warn"]::before,
-  body.hl-on .card[data-cat="rare"]::before {
-    opacity: 1;
-  }
+  body.hl-on .card[data-cat="rare"]::before { opacity: 1; }
 
   .card-index {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    font-size: .58rem;
-    color: var(--text3);
+    top: 12px;
+    right: 11px;
+    color: var(--text-muted);
+    font-size: .62rem;
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }
 
   .card-glyph {
-    min-height: 72px;
+    min-height: 78px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
-    color: var(--cat-color, var(--text));
-    background: var(--cat-glow, transparent);
-    padding: .8rem .4rem .5rem;
-    line-height: 1;
+    padding: .85rem .4rem .65rem;
     border-bottom: 1px solid var(--border);
-    transition: background .2s, color .2s;
+    background: var(--cat-glow, transparent);
+    color: var(--cat-color, var(--text));
+    font-size: 2.3rem;
+    line-height: 1;
+    transition: background .18s, color .18s;
   }
 
   .card-glyph.ctrl {
-    font-size: .72rem;
-    color: var(--text3);
-    letter-spacing: .06em;
+    color: var(--text-muted);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+  }
+
+  .card-glyph.space-glyph {
+    font-size: 2rem;
+    font-weight: 500;
   }
 
   .card-info {
-    padding: .5rem .65rem .35rem;
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 1px;
+    gap: 3px;
+    padding: .7rem .75rem .65rem;
   }
 
   .card-codepoint {
-    font-size: .82rem;
-    font-weight: 700;
-    color: var(--cat-color, var(--accent2));
+    color: var(--cat-color, var(--accent));
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: .85rem;
+    font-weight: 800;
+    letter-spacing: -.015em;
     font-variant-numeric: tabular-nums;
-    letter-spacing: .02em;
-    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
   }
 
   .card-dec {
-    font-size: .62rem;
-    color: var(--text3);
+    color: var(--text-muted);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: .66rem;
     font-variant-numeric: tabular-nums;
-    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
   }
 
   .card-name {
-    font-size: .6rem;
-    color: var(--text3);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     margin-top: 2px;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: .62rem;
+    line-height: 1.4;
+    letter-spacing: .01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .card-cat {
-    font-size: .58rem;
-    color: var(--cat-color, var(--text3));
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    margin-top: 2px;
-    opacity: .8;
-    font-family: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", monospace;
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    background: var(--cat-glow, var(--surface-muted));
+    color: var(--cat-color, var(--text-secondary));
+    font-size: .65rem;
+    font-weight: 700;
+    line-height: 1.35;
   }
 
   .copy-btn {
-    width: 100%;
-    padding: 5px 0;
-    background: transparent;
-    border: none;
-    border-top: 1px solid var(--border);
-    color: var(--text3);
-    cursor: pointer;
-    font-family: inherit;
-    font-size: .62rem;
-    letter-spacing: .06em;
-    transition: background .12s, color .12s;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
+    width: 100%;
+    padding: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: .68rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .13s, color .13s;
   }
 
-  .copy-btn:hover { background: var(--bg4); color: var(--text); }
-  .copy-btn.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* ── HIDDEN CARD (filtered) ── */
+  .copy-btn:hover { background: var(--surface-soft); color: var(--accent); }
+  .copy-btn.copied { border-color: var(--accent); background: var(--accent); color: #fff; }
   .card.hidden { display: none; }
 
-  /* ── EMPTY STATE ── */
   .empty-state {
     grid-column: 1 / -1;
-    padding: 5rem 0;
+    padding: clamp(3rem, 8vh, 6rem) 1rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: 16px;
+    background: rgba(255,255,255,.5);
+    color: var(--text-muted);
     text-align: center;
-    color: var(--text3);
   }
 
-  .empty-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    opacity: .4;
-  }
+  .empty-icon { margin-bottom: .9rem; color: #a0a8c0; font-size: 2.4rem; }
+  .empty-text { margin-bottom: .5rem; color: var(--text-secondary); font-size: .95rem; font-weight: 700; }
+  .empty-sub { font-size: .75rem; }
 
-  .empty-text {
-    font-size: .9rem;
-    letter-spacing: .04em;
-    margin-bottom: .4rem;
-  }
-
-  .empty-sub {
-    font-size: .7rem;
-    letter-spacing: .08em;
-  }
-
-  /* ── FOOTER ── */
   footer {
-    border-top: 1px solid var(--border);
-    padding: .8rem 2.5rem;
-    background: var(--bg2);
+    flex-shrink: 0;
     display: flex;
     align-items: center;
-    gap: .7rem;
-    flex-shrink: 0;
     flex-wrap: wrap;
+    gap: .65rem;
+    padding: .8rem clamp(1rem, 2.5vw, 2.75rem);
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(12px);
   }
 
   .footer-info {
-    font-size: .65rem;
-    color: var(--text3);
-    letter-spacing: .06em;
-  }
-
-  /* ── HIGHLIGHT TOGGLE BUTTON (header) ── */
-  #btn-highlight {
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    padding: 5px 13px;
-    border-radius: 6px;
-    border: 1.5px solid var(--border2);
-    background: var(--bg3);
-    color: var(--text2);
-    font-family: inherit;
-    font-size: .7rem;
-    letter-spacing: .04em;
-    cursor: pointer;
-    transition: all .18s;
-    user-select: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  #btn-highlight .hl-dots {
-    display: flex;
-    gap: 3px;
-    align-items: center;
-  }
-
-  #btn-highlight .hl-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    opacity: .3;
-    transition: opacity .18s;
-  }
-
-  #btn-highlight.on .hl-dot { opacity: 1; }
-
-  #btn-highlight.on {
-    border-color: var(--border2);
-    background: var(--bg2);
-    color: var(--text);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-  }
-
-  #copy-all-btn {
-    margin-left: auto;
-    padding: 6px 16px;
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: 6px;
-    color: var(--text2);
-    font-family: inherit;
+    margin-right: .2rem;
+    color: var(--text-muted);
     font-size: .68rem;
-    letter-spacing: .06em;
-    cursor: pointer;
-    transition: all .12s;
+    letter-spacing: .035em;
   }
 
-  #copy-all-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  #copy-highlighted-btn {
-    padding: 6px 16px;
-    background: var(--bg3);
-    border: 1px solid var(--border2);
-    border-radius: 6px;
-    color: var(--text2);
-    font-family: inherit;
-    font-size: .68rem;
-    letter-spacing: .06em;
+  #copy-highlighted-btn, #copy-all-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: .72rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all .12s;
+    transition: border-color .14s, background .14s, color .14s, opacity .14s;
   }
 
-  #copy-highlighted-btn:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  #copy-highlighted-btn:hover:not(:disabled),
+  #copy-all-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+
   #copy-highlighted-btn:disabled { opacity: .4; cursor: not-allowed; }
 
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 6px; }
+  button:focus-visible {
+    outline: 3px solid rgba(85,70,232,.28);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { border: 2px solid var(--bg); border-radius: 8px; background: #cbd3e2; }
+
+  @media (max-width: 720px) {
+    header { padding-top: 1rem; padding-bottom: 1rem; }
+    .header-top { gap: .65rem; flex-wrap: wrap; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 10px; }
+    h1 { font-size: 1.05rem; }
+    h1 span { display: block; margin: .25rem 0 0; font-size: .7rem; }
+    #btn-highlight { margin-left: auto; padding: 6px 8px; font-size: .66rem; }
+    .version-badge { display: none; }
+    .input-section { padding-top: 1rem; padding-bottom: 1rem; }
+    #grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+    .card-glyph { min-height: 70px; }
+    footer { gap: .5rem; }
+    .footer-info { width: 100%; }
+    .input-toolbar { align-items: flex-start; }
+    .copy-actions { width: 100%; }
+  }
+
+  @media (max-width: 420px) {
+    #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .meta-strip { gap: .4rem; }
+    .meta-strip span { padding: 4px 6px; font-size: .65rem; }
+    #copy-highlighted-btn, #copy-all-btn { padding: 8px 9px; font-size: .67rem; }
+  }
 </style>
 </head>
 <body>
@@ -468,26 +514,35 @@
     <div>
       <h1>Unicode Inspector <span>文字符号点ビューア</span></h1>
     </div>
-    <button id="btn-highlight">
-      <span class="hl-dots">
-        <span class="hl-dot" style="background:#c47000"></span>
-        <span class="hl-dot" style="background:#d41000"></span>
+    <div id="btn-highlight" class="on" role="status" aria-label="ハイライト">
+      <span class="hl-dots" aria-hidden="true">
+        <span class="hl-dot" style="background:#bd7200"></span>
+        <span class="hl-dot" style="background:#d83345"></span>
       </span>
       ハイライト
-    </button>
+    </div>
     <div class="version-badge">Unicode 15.1</div>
   </div>
 </header>
 
 <div class="input-section">
+  <div class="input-inner">
+  <label class="input-label" for="txt">調べたい文字列</label>
   <div class="input-wrap">
     <input id="txt" type="text" placeholder="文字を入力… 例: あいうえお ABC 123 漢字 🎉" autocomplete="off" spellcheck="false" />
     <button id="btn-clear">消去 ×</button>
   </div>
-  <div class="meta-strip">
-    <span>文字数<span class="val" id="cnt-char">0</span></span>
-    <span>コードポイント<span class="val" id="cnt-cp">0</span></span>
-    <span>UTF-8バイト<span class="val" id="cnt-byte">0</span></span>
+  <div class="input-toolbar">
+    <div class="meta-strip">
+      <span>文字数<span class="val" id="cnt-char">0</span></span>
+      <span>コードポイント<span class="val" id="cnt-cp">0</span></span>
+      <span>UTF-8バイト<span class="val" id="cnt-byte">0</span></span>
+    </div>
+    <div class="copy-actions">
+      <button id="copy-highlighted-btn" disabled>ハイライト対象をコピー</button>
+      <button id="copy-all-btn">全てコピー</button>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -503,8 +558,6 @@
 
 <footer>
   <span class="footer-info">Unicode Character Inspector</span>
-  <button id="copy-highlighted-btn" disabled>ハイライトのみコピー</button>
-  <button id="copy-all-btn">全てコピー</button>
 </footer>
 
 <script>
@@ -608,6 +661,8 @@ function getName(cp) {
 // ── CATEGORY CLASSIFIER ──
 // Returns: 'hiragana' | 'katakana' | 'alpha' | 'digit' | 'kanji' | 'symbol' | 'warn' | 'rare'
 function getCategory(cp) {
+  // ASCII space is whitespace, not a symbol.
+  if (cp === 0x0020 || cp === 0x00A0 || cp === 0x3000) return 'space';
   // ひらがな (通常)
   if (cp >= 0x3041 && cp <= 0x3096) return 'hiragana';
   // カタカナ (全角、通常)
@@ -646,6 +701,7 @@ const CAT_LABELS = {
   digit:    '数字',
   kanji:    '漢字',
   symbol:   '記号',
+  space:    '空白',
   warn:     '全角/半角',
   rare:     'その他',
 };
@@ -657,6 +713,7 @@ const CAT_CSS_VARS = {
   digit:    { color: 'var(--col-digit)',     glow: 'var(--glow-digit)'    },
   kanji:    { color: 'var(--col-kanji)',     glow: 'var(--glow-kanji)'    },
   symbol:   { color: 'var(--col-symbol)',    glow: 'var(--glow-symbol)'   },
+  space:    { color: 'var(--col-space)',     glow: 'var(--glow-space)'    },
   warn:     { color: 'var(--col-warn)',      glow: 'var(--glow-warn)'     },
   rare:     { color: 'var(--col-rare)',      glow: 'var(--glow-rare)'     },
 };
@@ -687,8 +744,8 @@ function getSegments(str) {
 }
 
 // ── HIGHLIGHT STATE ──
-// warn/rare は OFF がデフォルト。ONのときだけカード色を付ける
-const hlState = { warn: false, rare: false };
+// warn/rare のハイライトは常時有効。
+const hlState = { warn: true, rare: true };
 
 function getCssVars(cat) {
   const NEUTRAL = { color: 'var(--text)', glow: 'transparent' };
@@ -725,6 +782,7 @@ function render(str) {
         <div class="empty-sub">1文字ずつ Unicode コードポイントを表示します</div>
       </div>`;
     updateMeta(str);
+    updateHighlightedCopyState(str);
     return;
   }
 
@@ -737,7 +795,8 @@ function render(str) {
     const name = getName(cp);
     const cat = getCategory(cp);
     const ctrl = isControl(cp);
-    const glyphLabel = ctrl ? (CTRL_LABELS[cp] || '[CTL]') : ch;
+    const isSpace = cp === 0x0020 || cp === 0x00A0 || cp === 0x3000;
+    const glyphLabel = cp === 0x0020 ? '␠' : cp === 0x00A0 ? '⍽' : cp === 0x3000 ? '□' : (ctrl ? (CTRL_LABELS[cp] || '[CTL]') : ch);
     const cssVars = getCssVars(cat);
 
     const card = document.createElement('div');
@@ -748,7 +807,7 @@ function render(str) {
 
     card.innerHTML = `
       <div class="card-index">#${String(i + 1).padStart(2, '0')}</div>
-      <div class="card-glyph${ctrl ? ' ctrl' : ''}" style="color:${cssVars.color}">${ctrl ? escHtml(glyphLabel) : escHtml(ch)}</div>
+      <div class="card-glyph${ctrl ? ' ctrl' : ''}${isSpace ? ' space-glyph' : ''}" style="color:${cssVars.color}">${ctrl || isSpace ? escHtml(glyphLabel) : escHtml(ch)}</div>
       <div class="card-info">
         <span class="card-codepoint" style="color:${cssVars.color}">${hex}</span>
         <span class="card-dec">dec: ${dec} · utf8: ${toUtf8Bytes(cp)}B</span>
@@ -779,6 +838,7 @@ function render(str) {
   });
 
   updateMeta(str);
+  updateHighlightedCopyState(str);
 }
 
 function escHtml(s) {
@@ -794,18 +854,21 @@ function updateMeta(str) {
   document.getElementById('cnt-byte').textContent = bytes;
 }
 
-// ── HIGHLIGHT BUTTON ──
-let hlOn = false;
+// ── HIGHLIGHT IS ALWAYS ON ──
+const hlOn = true;
 const btnHl = document.getElementById('btn-highlight');
-btnHl.addEventListener('click', () => {
-  hlOn = !hlOn;
-  hlState.warn = hlOn;
-  hlState.rare = hlOn;
-  btnHl.classList.toggle('on', hlOn);
-  document.body.classList.toggle('hl-on', hlOn);
-  refreshHighlight();
-  document.getElementById('copy-highlighted-btn').disabled = !hlOn;
-});
+hlState.warn = true;
+hlState.rare = true;
+btnHl.classList.add('on');
+document.body.classList.add('hl-on');
+
+function updateHighlightedCopyState(str) {
+  const hasHighlighted = getSegments(str).some(ch => {
+    const cat = getCategory(ch.codePointAt(0));
+    return cat === 'warn' || cat === 'rare';
+  });
+  document.getElementById('copy-highlighted-btn').disabled = !hasHighlighted;
+}
 
 // ── INPUT ──
 const txt = document.getElementById('txt');
@@ -823,7 +886,8 @@ document.getElementById('copy-all-btn').addEventListener('click', () => {
   const segs = getSegments(str);
   const lines = segs.map((ch, i) => {
     const cp = ch.codePointAt(0);
-    return `[#${String(i+1).padStart(2,'0')}] ${ch}  ${cpToHex(cp)}  dec:${cp}  ${getName(cp)}  [${CAT_LABELS[getCategory(cp)]}]`;
+    const displayChar = cp === 0x0020 ? '␠' : cp === 0x00A0 ? '⍽' : cp === 0x3000 ? '□' : ch;
+    return `[#${String(i+1).padStart(2,'0')}] ${displayChar}  ${cpToHex(cp)}  dec:${cp}  ${getName(cp)}  [${CAT_LABELS[getCategory(cp)]}]`;
   });
   navigator.clipboard.writeText(lines.join('\n')).then(() => {
     const btn = document.getElementById('copy-all-btn');
