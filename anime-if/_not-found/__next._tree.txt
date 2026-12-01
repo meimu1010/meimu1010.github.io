@@ -1,5 +1,0 @@
-:HL["/anime-if/_next/static/chunks/c2bd56604740b383.css","style"]
-:HL["/anime-if/_next/static/chunks/addb90bd0ca1cb59.css","style"]
-:HL["/anime-if/_next/static/chunks/928bc4071fe428c8.css","style"]
-:HL["/anime-if/_next/static/chunks/ef6e3ec11d8898a8.css","style"]
-0:{"buildId":"wfXHWZumqOfA6Uu38dV6k","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
