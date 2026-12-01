@@ -1,35 +1,47 @@
 IF文庫 - アニメIFストーリー自動生成システム
-静的ビルド(GitHub Pages対応版)
+静的ビルド(GitHub Pages対応・anime-ifリポジトリ用)
 ================================================
 
 このZIPはビルド済みの静的Webアプリです。サーバー不要で、
 GitHub Pagesをはじめ任意の静的ホスティングで動作します。
 
+■ このビルドのbasePathについて
+
+このZIPは basePath = /anime-if 付きでビルドしてあります。
+  → https://<ユーザー名>.github.io/anime-if/
+で動作します(リポジトリ名が anime-if の場合)。
+
+以前の版(basePathなし)を /anime-if/ にデプロイすると、
+_next/static/... がすべて404になり、トップページが
+「文庫を開いています…」のまま固まります。
+このZIPの中身で上書きすれば解消します。
+
 ------------------------------------------------
-デプロイ方法
+デプロイ方法(上書き反映手順)
 ------------------------------------------------
 
-■ 方法A: <ユーザー名>.github.io 用リポジトリへ直接push(最も簡単)
+1. https://github.com/<ユーザー名>/anime-if を開く
+2. このZIPを解凍し、中身(index.html / _next / .nojekyll など全部)を
+   リポジトリのルートへ上書きpush、またはGitHubのWeb UIで
+   「Add file → Upload files」から全ファイルをアップロード
+   (古い _next フォルダは丸ごと置き換えるのが確実です)
+3. 数分後に https://<ユーザー名>.github.io/anime-if/ にアクセス
 
-1. GitHubで「<ユーザー名>.github.io」という名前のリポジトリを作成
-   (例: taro-github-dev なら taro-github-dev.github.io)
-2. このZIPを解凍した中身をリポジトリのルートにpush
-   (index.html がリポジトリ直下に来るように配置)
-3. 数分後に https://<ユーザー名>.github.io/ でアクセス可能
+※ .nojekyll は隠しファイルです。アップロード時に忘れずに
+   含めてください(Jekyll処理の回避用)。
 
-※このビルドは basePath なし(ルート直下)でビルドしてあるため、
-  ユーザー名.github.io 形式のリポジトリでそのまま動作します。
+■ 別のURLで運用する場合
 
-■ 方法B: プロジェクト用リポジトリで運用する場合
+・<ユーザー名>.github.io ルート、または別のリポジトリ名で運用する
+  場合は、ソース一式(anime-if-story-source.zip)をpushして同梱の
+  GitHub Actions(.github/workflows/deploy-pages.yml)で自動デプロイ
+  する方法を推奨します。リポジトリ名からbasePathを自動計算して
+  くれます(Settings → Pages で Source: GitHub Actions を選択)。
 
-URLが https://<ユーザー名>.github.io/<リポジトリ名>/ になるため、
-basePath付きの再ビルドが必要です。ソースコード一式
-(anime-if-story-source.zip)をpushして、同梱のGitHub Actions
-(.github/workflows/deploy-pages.yml)で自動デプロイする方法を
-推奨します(リポジトリ名からbasePathを自動計算します)。
-
-push後、リポジトリの Settings → Pages で
-「Source: GitHub Actions」を選択してください。
+・手元で再ビルドする場合:
+    NEXT_PUBLIC_BASE_PATH=/<リポジトリ名> bun run build
+  ルート直下(<ユーザー名>.github.io)で運用する場合は
+  NEXT_PUBLIC_BASE_PATH を空にしてビルドします。
 
 ------------------------------------------------
 初回起動時の設定
@@ -45,6 +57,15 @@ APIキー・生成データはすべてブラウザ内(localStorage / IndexedDB)
 キャラ画像検索時のAniList/Jikan呼び出しを除く)。
 
 データのバックアップは「ライブラリ」のJSONエクスポートで行えます。
+
+------------------------------------------------
+動作確認済み環境
+------------------------------------------------
+
+- ローカルの静的サーバーで /anime-if/ サブパス配信を再現し、
+  全JS/CSS/フォントが200応答・アプリが正常起動(ホーム画面表示)、
+  画面遷移(設定・新規作成)、AniList作品検索まで動作することを
+  確認済みです。
 
 ------------------------------------------------
 注意事項
